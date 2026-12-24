@@ -1,14 +1,39 @@
 <template>
-  <div class="container">
+  <div class="slds-grid slds-grid_vertical slds-media_center slds-grid_align-center container">
     <lightning-card title="Memory Game">
       <div class="slds-var-p-around_small">
-        <section class="score-panel">
-          Score Section
+        <section class="score-panel slds-grid slds-grid_align-spread slds-grid_vertical-align-center slds-text-align_left">
+          <div class="slds-col">
+            <span class="moves">{moves}</span> moves
+          </div>
+          <div class="slds-col timer slds-show_inline-block">{totaltimer}</div>
+          <div class="slds-col restart slds-col_bump-left slds-float_right" onclick={shuffle}>
+            <i class="fa fa-refresh" aria-hidden="true"></i>
+          </div>
         </section>
         <section class="game-panel">
-          Game Panel
+          <ul class ="deck card-deck grid-container slds-var-p-around_medium">
+             <template for:each={cards} for:item="card">
+               <li class={card.listclass} key={card.id} data-type={card.type} onclick={displayCard}>
+                <i class ={card.icon}></i>
+               </li>
+             </template>
+          </ul>
         </section>
       </div>
     </lightning-card>
   </div>
+  <template if:true={showCongratulations}>
+    <div class="celebration-backdrop slds-is-fixed slds-grid slds-grid_vertical-align-center slds-grid_align-center slds-var-p-around_medium">
+      <section class="celebration-popup slds-var-p-around_x-large slds-text-align_center" role="dialog" aria-modal="true" aria-label="Congratulations">
+        <div class="celebration-icons slds-var-m-bottom_small" aria-hidden="true">🎉 ✨ 🎊</div>
+        <h2 class="slds-var-m-bottom_small">Congratulations!</h2>
+        <p>You matched all the cards!</p>
+        <p class="celebration-score">Moves: {moves} · Time: {totaltimer}</p>
+        <button class="slds-button slds-button_brand" type="button" onclick={shuffle}>
+          Play again
+        </button>
+      </section>
+    </div>
+  </template>
 </template>
